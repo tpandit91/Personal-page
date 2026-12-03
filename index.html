@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optimization Problems: Modelling, Algorithms & Complexity</title>
+
+<style>
+:root {
+  --navy:#142b4a;
+  --blue:#2764ad;
+  --light:#edf4fc;
+  --teal:#168b78;
+  --orange:#e18a36;
+  --purple:#7855aa;
+  --ink:#26354a;
+  --muted:#64748b;
+  --border:#dce4ef;
+  --white:#ffffff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f4f7fb;
+  line-height:1.55;
+}
+header{
+  background:linear-gradient(125deg,#142b4a,#2866ad);
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+}
+header h1{margin:0 0 10px;font-size:clamp(24px,4vw,36px)}
+header p{margin:0;color:#dceaff}
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  background:white;
+  padding:12px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 2px 9px #172b4612;
+}
+nav a{
+  color:var(--navy);
+  text-decoration:none;
+  padding:8px 13px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover{background:var(--light);color:var(--blue)}
+.container{max-width:1250px;margin:25px auto;padding:0 18px}
+.section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 3px 13px #18345b08;
+}
+.section h2{color:var(--navy);margin:0 0 8px;font-size:23px}
+.subtitle{color:var(--muted);font-size:14px;margin:0 0 20px}
+h3{color:var(--blue);font-size:17px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.card{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:17px;
+  background:#fff;
+}
+.card h3{margin:0 0 8px}
+.tag{
+  display:inline-block;
+  background:var(--light);
+  color:var(--blue);
+  font-size:11px;
+  font-weight:bold;
+  padding:4px 8px;
+  border-radius:20px;
+  margin-bottom:9px;
+}
+.math{
+  background:#f0f5fc;
+  border-left:4px solid var(--blue);
+  padding:14px;
+  margin:12px 0;
+  border-radius:5px;
+  font-family:Georgia,serif;
+  font-size:17px;
+  overflow-wrap:anywhere;
+}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
+select,input[type=number],input[type=range]{
+  width:100%;
+  padding:10px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  background:white;
+  color:var(--ink);
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:10px;
+}
+button:hover{filter:brightness(.92)}
+button.secondary{background:#e9eff8;color:var(--navy)}
+.output{
+  background:#f3f8f7;
+  border:1px solid #cce5dc;
+  border-radius:8px;
+  padding:15px;
+  margin-top:14px;
+  font-size:14px;
+}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#edf3fa;color:var(--navy)}
+canvas{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:300px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:white;
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0;
+}
+.step{
+  text-align:center;
+  background:var(--light);
+  border-radius:9px;
+  padding:15px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.step span{display:block;font-size:12px;font-weight:normal;color:var(--muted)}
+.formula-list li{margin:9px 0}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:750px){
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .section{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Optimization Problems</h1>
+  <p>Mathematical Modelling | Algorithms | Complexity Analysis</p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#modelling">Modelling</a>
+  <a href="#algorithms">Algorithms</a>
+  <a href="#complexity">Complexity</a>
+  <a href="#explorer">Interactive Explorer</a>
+  <a href="#quiz">Knowledge Check</a>
+</nav>
+
+<main class="container">
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <h2>1. What is an Optimization Problem?</h2>
+  <p class="subtitle">
+    Optimization is the mathematical process of finding the best possible
+    solution among all feasible alternatives.
+  </p>
+
+  <div class="math">
+    Minimize or Maximize &nbsp; f(x)<br>
+    Subject to &nbsp; g<sub>i</sub>(x) ≤ 0,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    h<sub>j</sub>(x) = 0,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    x ∈ C.
+  </div>
+
+  <div class="steps">
+    <div class="step">Mathematical Modelling<span>Formulate the problem</span></div>
+    <div class="step">Algorithm Design<span>Choose a solution method</span></div>
+    <div class="step">Complexity Analysis<span>Study computational effort</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Objective Function</h3>
+      <p>Represents the quantity to be minimized or maximized, such as cost, time, energy, or error.</p>
+    </div>
+    <div class="card">
+      <h3>Feasible Set</h3>
+      <p>Contains all points satisfying the constraints and variable restrictions.</p>
+    </div>
+    <div class="card">
+      <h3>Optimal Solution</h3>
+      <p>A feasible point attaining the best objective value.</p>
+    </div>
+    <div class="card">
+      <h3>Algorithm</h3>
+      <p>A systematic computational procedure for finding an optimal solution or an approximation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODELLING -->
+<section class="section" id="modelling">
+  <h2>2. Mathematical Modelling</h2>
+  <p class="subtitle">
+    Translate a practical problem into mathematical variables, objectives and constraints.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Step 1</span>
+      <h3>Decision Variables</h3>
+      <p>Identify the unknown quantities that must be determined.</p>
+      <div class="math">x = amount of product A<br>y = amount of product B</div>
+    </div>
+    <div class="card">
+      <span class="tag">Step 2</span>
+      <h3>Objective Function</h3>
+      <p>Describe the quantity to be optimized.</p>
+      <div class="math">Maximize Z = 40x + 30y</div>
+    </div>
+    <div class="card">
+      <span class="tag">Step 3</span>
+      <h3>Constraints</h3>
+      <p>Represent resource limitations or other requirements.</p>
+      <div class="math">
+        2x + y ≤ 100<br>
+        x + 2y ≤ 80
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag">Step 4</span>
+      <h3>Variable Restrictions</h3>
+      <p>Specify the domain of the decision variables.</p>
+      <div class="math">x ≥ 0, &nbsp; y ≥ 0</div>
+    </div>
+  </div>
+
+  <h3>Interactive Mathematical Model Builder</h3>
+  <p class="small">Change the coefficients and generate a mathematical model.</p>
+
+  <div class="grid">
+    <div class="card">
+      <label>Objective coefficient of x</label>
+      <input type="number" id="mC1" value="40">
+      <label>Objective coefficient of y</label>
+      <input type="number" id="mC2" value="30">
+      <label>First constraint: coefficient of x</label>
+      <input type="number" id="mA1" value="2">
+      <label>First constraint: coefficient of y</label>
+      <input type="number" id="mB1" value="1">
+      <label>First constraint: right-hand side</label>
+      <input type="number" id="mD1" value="100">
+      <label>Second constraint: coefficient of x</label>
+      <input type="number" id="mA2" value="1">
+      <label>Second constraint: coefficient of y</label>
+      <input type="number" id="mB2" value="2">
+      <label>Second constraint: right-hand side</label>
+      <input type="number" id="mD2" value="80">
+      <button onclick="buildModel()">Generate Mathematical Model</button>
+    </div>
+    <div class="card">
+      <h3>Generated Model</h3>
+      <div id="modelOutput" class="output">
+        Maximize Z = 40x + 30y<br>
+        Subject to:<br>
+        2x + y ≤ 100<br>
+        x + 2y ≤ 80<br>
+        x, y ≥ 0
+      </div>
+      <p class="small">This example represents a linear programming model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALGORITHMS -->
+<section class="section" id="algorithms">
+  <h2>3. Algorithms for Different Classes of Optimization Problems</h2>
+  <p class="subtitle">
+    The structure and properties of an optimization problem influence the choice of algorithm.
+  </p>
+
+  <label>Select a problem class</label>
+  <select id="problemClass" onchange="showAlgorithm()">
+    <option value="lp">Linear Programming</option>
+    <option value="smooth">Smooth Unconstrained Optimization</option>
+    <option value="constrained">Constrained Nonlinear Optimization</option>
+    <option value="nonsmooth">Nonsmooth Optimization</option>
+    <option value="convex">Convex Optimization</option>
+    <option value="integer">Integer Programming</option>
+  </select>
+
+  <div id="algorithmOutput" class="output"></div>
+
+  <h3>Algorithm Comparison</h3>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Problem class</th>
+        <th>Algorithms</th>
+        <th>Typical characteristics</th>
+        <th>Applications</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Linear programming</td>
+        <td>Simplex, Interior-point</td>
+        <td>Linear objective and constraints</td>
+        <td>Resource allocation</td>
+      </tr>
+      <tr>
+        <td>Smooth unconstrained</td>
+        <td>Gradient descent, Newton</td>
+        <td>Differentiable objective</td>
+        <td>Machine learning</td>
+      </tr>
+      <tr>
+        <td>Constrained nonlinear</td>
+        <td>Projected gradient, SQP</td>
+        <td>Nonlinear constraints</td>
+        <td>Engineering design</td>
+      </tr>
+      <tr>
+        <td>Nonsmooth</td>
+        <td>Subgradient, Proximal</td>
+        <td>May lack classical derivatives</td>
+        <td>Sparse optimization</td>
+      </tr>
+      <tr>
+        <td>Convex optimization</td>
+        <td>Gradient, Proximal, Interior-point</td>
+        <td>Global optimum under convexity</td>
+        <td>Signal processing</td>
+      </tr>
+      <tr>
+        <td>Integer programming</td>
+        <td>Branch and Bound, Cutting planes</td>
+        <td>Discrete variables</td>
+        <td>Scheduling, logistics</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- COMPLEXITY -->
+<section class="section" id="complexity">
+  <h2>4. Complexity Analysis</h2>
+  <p class="subtitle">
+    Complexity analysis studies how computational resources grow with problem size.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Time Complexity</h3>
+      <p>Measures the growth of computational operations as a function of input size.</p>
+      <div class="math">T(n) = number of operations</div>
+    </div>
+    <div class="card">
+      <h3>Space Complexity</h3>
+      <p>Measures the amount of memory required by an algorithm.</p>
+      <div class="math">S(n) = memory requirement</div>
+    </div>
+  </div>
+
+  <h3>Common Complexity Classes</h3>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Complexity</th><th>Growth</th><th>Interpretation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>O(1)</td><td>Constant</td><td>Independent of input size</td></tr>
+      <tr><td>O(log n)</td><td>Logarithmic</td><td>Slow growth</td></tr>
+      <tr><td>O(n)</td><td>Linear</td><td>Proportional growth</td></tr>
+      <tr><td>O(n log n)</td><td>Linearithmic</td><td>Efficient sorting-like growth</td></tr>
+      <tr><td>O(n²)</td><td>Quadratic</td><td>Pairwise interactions</td></tr>
+      <tr><td>O(n³)</td><td>Cubic</td><td>Dense matrix operations</td></tr>
+      <tr><td>O(2ⁿ)</td><td>Exponential</td><td>Rapid growth</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Interactive Complexity Plot</h3>
+  <p class="small">
+    Select a growth function and change n to explore how the number of operations increases.
+    Values are illustrative, not measured algorithm runtimes.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <label>Choose complexity function</label>
+      <select id="complexityType" onchange="drawComplexity()">
+        <option value="constant">O(1)</option>
+        <option value="log">O(log n)</option>
+        <option value="linear" selected>O(n)</option>
+        <option value="nlogn">O(n log n)</option>
+        <option value="square">O(n²)</option>
+        <option value="cubic">O(n³)</option>
+        <option value="exp">O(2ⁿ)</option>
+      </select>
+      <label>Problem size: n = <span id="nLabel">20</span></label>
+      <input type="range" min="2" max="30" value="20" id="nRange"
+             oninput="drawComplexity()">
+      <div id="complexityValue" class="output"></div>
+    </div>
+    <div class="card">
+      <canvas id="complexityChart" width="600" height="300"></canvas>
+    </div>
+  </div>
+
+  <h3>Complexity in Optimization Algorithms</h3>
+  <div class="math">
+    Gradient descent for an L-smooth convex function:<br>
+    f(x<sub>k</sub>) − f(x*) = O(1/k) in objective error
+    under standard assumptions.
+  </div>
+  <div class="math">
+    Gradient descent for an L-smooth strongly convex function:<br>
+    Linear convergence in function error with a suitable step size.
+  </div>
+  <div class="math">
+    Newton's method:<br>
+    Locally quadratic convergence under standard regularity conditions.
+  </div>
+  <div class="math">
+    Interior-point methods for linear programming:<br>
+    Polynomial-time iteration bounds in the input size and accuracy
+    under standard formulations.
+  </div>
+  <p class="small">
+    These are convergence or iteration statements, not universal wall-clock
+    complexity bounds. Actual computational cost also depends on dimension,
+    sparsity, conditioning, linear algebra, and accuracy requirements.
+  </p>
+</section>
+
+<!-- EXPLORER -->
+<section class="section" id="explorer">
+  <h2>5. Optimization Algorithm Explorer</h2>
+  <p class="subtitle">
+    Explore gradient descent on a simple quadratic function.
+  </p>
+
+  <div class="math">
+    Minimize f(x) = ½x²<br>
+    Gradient: f'(x) = x<br>
+    Iteration: x<sub>k+1</sub> = x<sub>k</sub> − αx<sub>k</sub>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <label>Initial point x₀</label>
+      <input type="number" id="initialX" value="8" step="0.5">
+      <label>Step size α</label>
+      <input type="range" id="alpha" min="0.01" max="1.9" step="0.01"
+             value="0.2" oninput="document.getElementById('alphaLabel').textContent=this.value">
+      <p>α = <b id="alphaLabel">0.2</b></p>
+      <label>Number of iterations</label>
+      <input type="number" id="iterations" min="1" max="100" value="15">
+      <button onclick="runGradient()">Run Gradient Descent</button>
+      <button class="secondary" onclick="resetGradient()">Reset</button>
+    </div>
+    <div class="card">
+      <h3>Iteration History</h3>
+      <div id="gradientOutput" class="output">
+        Choose parameters and run the algorithm.
+      </div>
+    </div>
+  </div>
+  <canvas id="gradientChart" width="700" height="300"
+          style="margin-top:16px"></canvas>
+</section>
+
+<!-- QUIZ -->
+<section class="section" id="quiz">
+  <h2>6. Knowledge Check</h2>
+  <p class="subtitle">Test your understanding of optimization concepts.</p>
+
+  <div class="card">
+    <h3>Question 1</h3>
+    <p>What is the primary purpose of mathematical modelling in optimization?</p>
+    <label><input type="radio" name="q1" value="a" style="width:auto"> To represent a practical problem mathematically</label>
+    <label><input type="radio" name="q1" value="b" style="width:auto"> To calculate memory usage only</label>
+    <label><input type="radio" name="q1" value="c" style="width:auto"> To avoid constraints</label>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Question 2</h3>
+    <p>Which algorithm is commonly used for integer programming?</p>
+    <label><input type="radio" name="q2" value="a" style="width:auto"> Gradient descent</label>
+    <label><input type="radio" name="q2" value="b" style="width:auto"> Branch and Bound</label>
+    <label><input type="radio" name="q2" value="c" style="width:auto"> Newton's method</label>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>Question 3</h3>
+    <p>What does time complexity describe?</p>
+    <label><input type="radio" name="q3" value="a" style="width:auto"> Memory only</label>
+    <label><input type="radio" name="q3" value="b" style="width:auto"> Growth of computational effort with input size</label>
+    <label><input type="radio" name="q3" value="c" style="width:auto"> The value of the objective function</label>
+  </div>
+
+  <button onclick="checkQuiz()">Check Answers</button>
+  <div id="quizResult" class="output" aria-live="polite"></div>
+</section>
+
+</main>
+
+<footer>
+  Optimization Problems: Mathematical Modelling, Algorithms and Complexity Analysis
+  <br>Interactive educational resource
+</footer>
+
+<script>
+// ---------------------------------------------
+// MATHEMATICAL MODELLING
+// ---------------------------------------------
+function buildModel(){
+  const ids=["mC1","mC2","mA1","mB1","mD1","mA2","mB2","mD2"];
+  const v=ids.map(id=>Number(document.getElementById(id).value));
+
+  if(v.some(x=>!Number.isFinite(x))){
+    document.getElementById("modelOutput").textContent="Please enter valid numerical coefficients.";
+    return;
+  }
+
+  const [c1,c2,a1,b1,d1,a2,b2,d2]=v;
+  document.getElementById("modelOutput").innerHTML=
+    `<b>Maximize</b> Z = ${c1}x + ${c2}y<br><br>
+     <b>Subject to:</b><br>
+     ${a1}x + ${b1}y ≤ ${d1}<br>
+     ${a2}x + ${b2}y ≤ ${d2}<br>
+     x ≥ 0, y ≥ 0`;
+}
+
+// ---------------------------------------------
+// ALGORITHM INFORMATION
+// ---------------------------------------------
+const algorithms={
+  lp:{
+    name:"Linear Programming",
+    model:"Optimize a linear function over a polyhedral feasible set.",
+    algorithms:[
+      ["Simplex Method","Moves between adjacent vertices of the feasible polyhedron. It is highly effective in practice, although its worst-case running time is exponential for standard pivot rules."],
+      ["Interior-point Method","Moves through the interior of the feasible region. Polynomial-time complexity bounds are available for standard LP formulations."]
+    ],
+    applications:"Production planning, transportation, scheduling and resource allocation."
+  },
+  smooth:{
+    name:"Smooth Unconstrained Optimization",
+    model:"Minimize a differentiable function f(x) without explicit constraints.",
+    algorithms:[
+      ["Gradient Descent","Uses the negative gradient direction. For L-smooth convex functions, the objective error is O(1/k) with a suitable step size."],
+      ["Newton's Method","Uses gradient and Hessian information. It has local quadratic convergence under suitable regularity assumptions."]
+    ],
+    applications:"Regression, neural-network training and parameter estimation."
+  },
+  constrained:{
+    name:"Constrained Nonlinear Optimization",
+    model:"Minimize a nonlinear objective subject to equality and inequality constraints.",
+    algorithms:[
+      ["Projected Gradient Method","Takes a gradient step and projects the result onto the feasible set. Its convergence depends on convexity and projection properties."],
+      ["Sequential Quadratic Programming (SQP)","Solves a sequence of quadratic programming subproblems. It is widely used for smooth nonlinear constrained problems."]
+    ],
+    applications:"Optimal control, engineering design and trajectory planning."
+  },
+  nonsmooth:{
+    name:"Nonsmooth Optimization",
+    model:"Optimize functions that may not possess classical derivatives everywhere.",
+    algorithms:[
+      ["Subgradient Method","Uses a generalized subgradient. For convex problems, standard diminishing step-size rules give convergence guarantees, often with O(1/√k) objective accuracy under bounded subgradients."],
+      ["Proximal Method","Uses a proximal operator to handle structured nonsmooth terms. Convergence rates depend on the assumptions and problem structure."]
+    ],
+    applications:"Sparse recovery, regularization and signal processing."
+  },
+  convex:{
+    name:"Convex Optimization",
+    model:"Minimize a convex objective over a convex feasible set.",
+    algorithms:[
+      ["Gradient Methods","Exploit smoothness and convexity to obtain global convergence guarantees."],
+      ["Proximal Algorithms","Handle composite objectives by separating smooth and nonsmooth terms."],
+      ["Interior-point Methods","Are useful for structured convex programs such as linear and conic optimization."]
+    ],
+    applications:"Machine learning, finance, imaging and statistical estimation."
+  },
+  integer:{
+    name:"Integer Programming",
+    model:"Optimize an objective with some or all decision variables restricted to integer values.",
+    algorithms:[
+      ["Branch and Bound","Partitions the feasible set into subproblems and uses bounds to prune regions that cannot contain an improving solution."],
+      ["Cutting Plane Methods","Add valid inequalities to strengthen a relaxation and eliminate fractional solutions."]
+    ],
+    applications:"Timetabling, facility location, routing and combinatorial scheduling."
+  }
+};
+
+function showAlgorithm(){
+  const p=algorithms[document.getElementById("problemClass").value];
+  let html=`<h3>${p.name}</h3><p>${p.model}</p>`;
+  p.algorithms.forEach(a=>{
+    html+=`<div class="card" style="margin:10px 0">
+      <b>${a[0]}</b><p>${a[1]}</p></div>`;
+  });
+  html+=`<p><b>Applications:</b> ${p.applications}</p>`;
+  document.getElementById("algorithmOutput").innerHTML=html;
+}
+
+// ---------------------------------------------
+// COMPLEXITY PLOT
+// ---------------------------------------------
+function complexityValue(type,n){
+  switch(type){
+    case "constant":return 1;
+    case "log":return Math.log2(n);
+    case "linear":return n;
+    case "nlogn":return n*Math.log2(n);
+    case "square":return n*n;
+    case "cubic":return n*n*n;
+    case "exp":return Math.pow(2,n);
+    default:return n;
+  }
+}
+
+function drawComplexity(){
+  const type=document.getElementById("complexityType").value;
+  const n=Number(document.getElementById("nRange").value);
+  document.getElementById("nLabel").textContent=n;
+
+  const current=complexityValue(type,n);
+  document.getElementById("complexityValue").innerHTML=
+    `For n = <b>${n}</b>, the illustrative growth value is <b>${current.toLocaleString("en-US",{maximumFractionDigits:2})}</b>.`;
+
+  const canvas=document.getElementById("complexityChart");
+  const ctx=canvas.getContext("2d");
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const maxN=30;
+  const values=Array.from({length:maxN},(_,i)=>
+    complexityValue(type,i+1));
+  const maxV=Math.max(1,...values);
+  const left=55,right=18,top=20,bottom=42;
+  const pw=W-left-right,ph=H-top-bottom;
+
+  ctx.strokeStyle="#dce4ef";
+  ctx.lineWidth=1;
+  for(let i=0;i<=5;i++){
+    const y=top+ph*i/5;
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(W-right,y);ctx.stroke();
+  }
+
+  ctx.fillStyle="#52647e";
+  ctx.font="12px Arial";
+  ctx.fillText("Growth",8,14);
+  ctx.fillText("Problem size n",W/2-40,H-9);
+
+  ctx.beginPath();
+  values.forEach((v,i)=>{
+    const x=left+i/(maxN-1)*pw;
+    const y=top+ph-(v/maxV)*ph;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle="#2764ad";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  const px=left+(n-1)/(maxN-1)*pw;
+  const py=top+ph-(current/maxV)*ph;
+  ctx.beginPath();ctx.arc(px,py,6,0,Math.PI*2);
+  ctx.fillStyle="#e18a36";ctx.fill();
+
+  ctx.fillStyle="#52647e";
+  ctx.fillText("1",left-3,H-bottom+17);
+  ctx.fillText("30",W-right-12,H-bottom+17);
+}
+ 
+// ---------------------------------------------
+// GRADIENT DESCENT EXPLORER
+// ---------------------------------------------
+let gradientHistory=[];
+
+function runGradient(){
+  const x0=Number(document.getElementById("initialX").value);
+  const alpha=Number(document.getElementById("alpha").value);
+  const count=Number(document.getElementById("iterations").value);
+
+  if(!Number.isFinite(x0)||!Number.isFinite(alpha)||
+     !Number.isInteger(count)||count<1||count>100||
+     alpha<=0||alpha>=2){
+    document.getElementById("gradientOutput").textContent=
+      "Use a finite initial point, 0 < alpha < 2, and 1–100 iterations.";
+    return;
+  }
+
+  let x=x0;
+  gradientHistory=[{k:0,x,f:0.5*x*x}];
+
+  for(let k=1;k<=count;k++){
+    x=x-alpha*x;
+    gradientHistory.push({k,x,f:0.5*x*x});
+  }
+
+  const rows=gradientHistory.map(p=>
+    `k = ${p.k}: x = ${p.x.toFixed(5)}, f(x) = ${p.f.toFixed(7)}`
+  );
+
+  document.getElementById("gradientOutput").innerHTML=
+    `<b>Final approximation:</b> x = ${x.toFixed(6)}<br>
+     <b>Final objective value:</b> ${ (0.5*x*x).toFixed(8)}<hr>
+     ${rows.join("<br>")}`;
+
+  drawGradientChart();
+}
+
+function drawGradientChart(){
+  const canvas=document.getElementById("gradientChart");
+  const ctx=canvas.getContext("2d");
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  if(!gradientHistory.length)return;
+
+  const maxF=Math.max(1,...gradientHistory.map(p=>p.f));
+  const left=55,right=20,top=20,bottom=40;
+  const pw=W-left-right,ph=H-top-bottom;
+
+  ctx.strokeStyle="#e2e8f0";
+  for(let i=0;i<=5;i++){
+    const y=top+ph*i/5;
+    ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(W-right,y);ctx.stroke();
+  }
+
+  ctx.beginPath();
+  gradientHistory.forEach((p,i)=>{
+    const x=left+i/(gradientHistory.length-1||1)*pw;
+    const y=top+ph-p.f/maxF*ph;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle="#168b78";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  ctx.fillStyle="#52647e";
+  ctx.font="12px Arial";
+  ctx.fillText("Objective value f(x)",8,14);
+  ctx.fillText("Iteration",W/2-20,H-8);
+}
+
+function resetGradient(){
+  gradientHistory=[];
+  document.getElementById("gradientOutput").textContent=
+    "Choose parameters and run the algorithm.";
+  const ctx=document.getElementById("gradientChart").getContext("2d");
+  ctx.clearRect(0,0,700,300);
+}
+
+// ---------------------------------------------
+// QUIZ
+// ---------------------------------------------
+function checkQuiz(){
+  const answers={q1:"a",q2:"b",q3:"b"};
+  let score=0,answered=0;
+  for(const [q,a] of Object.entries(answers)){
+    const selected=document.querySelector(`input[name="${q}"]:checked`);
+    if(selected){
+      answered++;
+      if(selected.value===a)score++;
+    }
+  }
+  document.getElementById("quizResult").innerHTML=
+    `You answered ${answered} of 3 questions.<br>
+     <b>Score: ${score}/3</b><br>`+
+    (answered===3
+      ?(score===3?"Excellent! All answers are correct.":"Review the sections and try again.")
+      :"Please answer all questions to receive your final score.");
+}
+
+// ---------------------------------------------
+// INITIALIZATION
+// ---------------------------------------------
+buildModel();
+showAlgorithm();
+drawComplexity();
+</script>
+
+</body>
+</html>
